@@ -9,7 +9,7 @@
    "d": "2026-12-29",
    "hi": 46,
    "lo": 32,
-   "w": "Light rain"
+   "w": "Partly sunny"
   },
   {
    "d": "2026-12-30",
@@ -49,17 +49,17 @@
   }
  ],
  "power": {
-  "at": 1798559310000,
+  "at": 1798562942000,
   "towns": [
    {
     "n": "Newbury",
-    "out": 3397,
+    "out": 3300,
     "of": 3454,
     "etr": "being assessed"
    },
    {
     "n": "Newburyport",
-    "out": 9531,
+    "out": 7546,
     "of": 10184,
     "etr": "being assessed"
    }
