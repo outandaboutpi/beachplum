@@ -49,17 +49,17 @@
   }
  ],
  "power": {
-  "at": 1798562942000,
+  "at": 1798566206000,
   "towns": [
    {
     "n": "Newbury",
-    "out": 3300,
+    "out": 3299,
     "of": 3454,
     "etr": "being assessed"
    },
    {
     "n": "Newburyport",
-    "out": 7546,
+    "out": 7535,
     "of": 10184,
     "etr": "being assessed"
    }
