@@ -7,4 +7,6 @@ Plum Island weather, daylight, tides, alerts, power and refuge parking: https://
 - Water temperature: NOAA buoys, saved to `data.json` every hour by `.github/workflows/update.yml`.
 - Tides: NOAA station 8440452, worked out ahead through 2036 in `tides.json`.
 
+Files: `index.html` is the page, `feeds.js` reads the weather service, `update.js` is the hourly job, `sw.js` keeps a copy for weak signals.
+
 Setup: Settings > Pages > Deploy from a branch > `main`, folder `/ (root)`.

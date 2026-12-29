@@ -3,126 +3,177 @@
 <title>Beach Plum</title>
 <meta name="description" content="Beach Plum: Plum Island, Massachusetts: today's daylight, tides, forecast, weather alerts, power status and refuge parking.">
 <meta name="robots" content="noindex">
+<link rel="preload" href="sunrise.jpg" as="image"><link rel="preload" href="bebas.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Beach Plum"><meta name="theme-color" content="#17293b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,wght@0,700;1,500&display=swap">
 <style>
 @font-face{font-family:Poster;src:url(bebas.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--navy:#0a1c47;--blue:#0c367c;--gold:#f4b244;--green:#045a22;--serif:"Source Serif 4",Georgia,serif}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}#strip{position:absolute;left:0;top:0;width:100%;height:4px}#probe{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font:16px Arial,Helvetica,sans-serif}
-body.large .since,body.large .two{grid-template-columns:minmax(0,1fr)}body.large .today>svg{display:none}body.large .today{grid-template-columns:repeat(2,minmax(0,1fr))}body.large .today>div:first-of-type{border:0}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#17120f}
-body{margin:0;color:var(--navy);font:clamp(14px,2.5vw,18px)/1.25 "Source Sans 3",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
-h1,h2,p,ul{margin:0;padding:0}h2{font-size:clamp(16px,3vw,23px);line-height:1.15}em{font-style:italic}
-main{position:relative;max-width:760px;margin:auto;width:100%;padding:clamp(12px,2.6vw,22px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,1.6vw,14px);}
+@font-face{font-family:Kalam;font-weight:700;src:url(kalam.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";font-weight:200 900;src:url(sans.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:400;src:url(sans-italic.woff2) format("woff2");font-display:swap}
+
+/* Base */
+:root{color-scheme:light;--navy:#0a1c47;--blue:#0c367c;--gold:#f4b244;--green:#045a22;--hot:#a83814;--line:1px solid #0a1c4726;--gap:clamp(8px,1.6vw,14px);--px:clamp(12px,2.4vw,22px);--sans:"Source Sans 3",system-ui,sans-serif;--poster:Poster,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#17120f}
+body{margin:0;color:var(--navy);font:clamp(14px,2.5vw,18px)/1.25 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip;touch-action:pan-y pinch-zoom}
 body::before{content:"";position:fixed;z-index:-1;left:0;top:0;width:100%;height:100vh;height:100lvh;background:linear-gradient(#0a1c4780,#0a1c4700 30%),url(sunrise.jpg) 18% 50%/cover}
-.ice{position:absolute;left:0;width:100%;overflow:visible;pointer-events:none;z-index:2;display:block}body.icy main{padding-top:30px}body.wet main,body.snowy main{padding-top:40px;row-gap:clamp(16px,2.4vw,22px)}body.wet .bar{margin-bottom:21px}body.snowy main{row-gap:clamp(22px,3vw,28px)}body.snowy .bar{margin-top:16px}#rain,#snow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}#rain i{position:absolute;inset:-240px;background-size:80px 240px;animation:fall 1.1s linear infinite;will-change:transform}#snow i{opacity:.62;position:absolute;inset:-240px 0;background-size:120px 240px;animation:drift 11s linear infinite;will-change:transform}@keyframes drift{to{transform:translate3d(0,240px,0)}}@keyframes fall{to{transform:translate3d(-80px,240px,0)}}body.icy .bar{margin-bottom:21px}body.icy main{row-gap:clamp(14px,2.2vw,20px)}main{position:relative}
-.card{position:relative;background:#f9efd8d9;border-radius:6px;padding:clamp(10px,2vw,18px) clamp(12px,2.4vw,22px)}
-.n{font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap}
-button{font:600 15px "Source Sans 3",system-ui,sans-serif;min-height:44px;cursor:pointer}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h2{font:400 clamp(19px,4.4vw,30px)/1.15 var(--poster);letter-spacing:.03em}
+main{position:relative;max-width:760px;margin:auto;width:100%;padding:clamp(12px,2.6vw,22px);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+button{font:600 15px var(--sans);min-height:44px;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{position:relative;background:#f9efd8d9;border-radius:6px;padding:clamp(10px,2vw,18px) var(--px)}
+.n{font-family:var(--poster);font-weight:400;font-size:var(--fs);letter-spacing:.03em;line-height:1;white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#strip{position:absolute;left:0;top:0;width:100%;height:4px}
+#probe{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font:16px Arial,Helvetica,sans-serif}
+
+/* Weather around the cards */
+.ice{position:absolute;left:0;width:100%;overflow:visible;pointer-events:none;z-index:2;display:block}
+#rain,#snow{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#rain i{position:absolute;inset:-240px;background-size:80px 240px;animation:fall 1.1s linear infinite;will-change:transform}
+#snow i{position:absolute;inset:-240px 0;opacity:.62;background-size:120px 240px;animation:drift 11s linear infinite;will-change:transform}
+@keyframes drift{to{transform:translate3d(0,240px,0)}}
+@keyframes fall{to{transform:translate3d(-80px,240px,0)}}
+body.icy main{padding-top:30px}
+body.wet main,body.snowy main{padding-top:40px;row-gap:clamp(16px,2.4vw,22px)}
+body.snowy main{row-gap:clamp(22px,3vw,28px)}
+body.icy main{row-gap:clamp(14px,2.2vw,20px)}
+body.snowy .bar{margin-top:16px}
+body.wet .bar,body.icy .bar{margin-bottom:21px}
+
+/* Header and page dots */
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;padding:0 4px;color:#fff;text-shadow:0 1px 6px #0a1c47cc}
+.meta{font-weight:600;font-size:1.1em}
+#dots{display:flex;background:#17293bb3;border-radius:12px;height:22px;padding:0 5px;margin-left:auto}
+#dots button{position:relative;width:21px;min-height:22px;height:22px;padding:0;border:0;background:none}
+#dots button::before{content:"";position:absolute;inset:-13px -8px}
+#dots button::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#f7e6bd66}
+#dots button[aria-pressed=true]::after{background:var(--gold)}
+#dots #adot.on::after{background:#ff6a3d}
+#dots #adot.on[aria-pressed=true]::after{box-shadow:0 0 0 2px var(--gold)}
+
+/* Page 1: sunrise, sunset and the dial */
+.dn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);align-items:end;gap:4px}
+.hd{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;margin-bottom:-1.1em}
+#hilo{position:absolute;right:var(--px);top:clamp(10px,2vw,18px);display:grid;gap:2px;text-align:right}
+#hilo b{font-size:1.45em;line-height:1.05}
+#hi{color:var(--hot)}#lo{color:#1f4a63}
+#dial{display:block;width:100%;max-width:320px;margin:auto;order:2}
+#dial text{font:400 16px var(--poster);letter-spacing:.03em;fill:var(--navy);text-anchor:middle}
+.key{display:contents}
+.key span{white-space:nowrap;order:1}
+.key span:last-child{order:3;text-align:right}
+.key b{display:block;font:400 clamp(20px,6.3vw,50px)/1.1 var(--poster);letter-spacing:.03em}
+
+/* Daylight */
+.today{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr);gap:clamp(8px,2vw,20px);align-items:center;text-align:center}
+.today>svg:first-child{width:clamp(34px,10vw,104px);display:block}
+.today .n{--fs:clamp(26px,7.4vw,66px);margin:3px 0 5px}
+.today>div+div{border-left:2px solid #c98a2b;padding-left:clamp(8px,2vw,20px)}
+#left{grid-column:1/-1;border-top:var(--line);padding-top:8px;font-weight:600}
+
+/* Season countdown and moon */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.since{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding-inline:8px;text-align:center;background:#17293be6;color:#fff}
+.since>*{max-width:100%}
+.since>svg:not(.ice){display:block;width:100%;height:auto}
+.since .n{--fs:clamp(30px,9vw,72px);color:var(--gold)}
+.since #cd{--fs:clamp(32px,10vw,80px)}
+.hand{font:700 clamp(17px,4.6vw,32px)/1.15 Kalam,cursive}
+
+/* Temperature */
+.temp{color:#fff;padding-block:8px}
+.say{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:baseline;gap:10px}
+#deg{--fs:clamp(28px,6vw,44px)}
+#feel{text-align:right}
+.bar{position:relative;height:14px;margin:10px 15px 8px;border-radius:9px;border:2px solid #fff;background:linear-gradient(90deg,#5c9fb0 25%,#9cc4b4 25% 50%,#f1d493 50% 75%,#d8662e 75%)}
+.bar i{position:absolute;z-index:3;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--navy);transform:translate(-50%,-50%)}
+.ticks{display:flex;justify-content:space-between;padding:0 4px;font-weight:600;font-size:14px;line-height:1}
+.ticks span{width:22px;text-align:center}
+
+/* Tides */
+.tide{display:flex;flex-direction:column}
+#wave{display:block;width:calc(100% + 2*var(--px));margin:2px calc(-1*var(--px)) 0}
+#wave text{font:600 1em var(--sans);text-anchor:middle}
+#tnow{margin-top:8px;font-weight:600}
+#water{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:6px;border-top:var(--line);font-weight:600}
+#water b{color:#0a4f86;font-size:1.45em;line-height:1}
+
+/* Page 2: the week. Page 3: alerts, power, parking */
+#week,.alr{display:none}
+body.wk #week,body.al .alr{display:block}
+body.wk main>:not(header,#week,.ice),body.al main>:not(header,.alr,.ice){display:none}
+#week h2{margin-bottom:2px}
+#week li{display:grid;grid-template-columns:clamp(42px,12vw,64px) minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:0 clamp(10px,3vw,22px);padding:8px 0;border-top:var(--line)}
+#week li:first-child{border:0}
+#week li svg{display:block;width:100%;height:auto}
+#week .dy,.alr li b{display:block;font:400 clamp(21px,5.6vw,32px)/1.1 var(--poster);letter-spacing:.03em}
+#week .wd,.alr li span{display:block}
+#week .rg{display:grid;grid-template-columns:2.1em minmax(0,1fr) 2.1em;gap:6px;align-items:center;font-weight:700;font-size:1.12em}
+#week .rg b:first-child{color:#1f4a63;text-align:right}
+#week .rg b:last-child{color:var(--hot)}
+#week .tr{position:relative;height:8px;border-radius:4px;background:#0a1c471f}
+#week .tr i{position:absolute;top:0;bottom:0;border-radius:4px}
+.top{display:grid;grid-template-columns:clamp(52px,14vw,78px) minmax(0,1fr);gap:clamp(12px,3vw,20px);align-items:center;margin:8px 0}
+.top svg{display:block;width:100%}
+.big{font:400 clamp(25px,7vw,42px)/1.05 var(--poster);letter-spacing:.03em}
+.big.hot,.alr li b{color:var(--hot)}
+.alr li,.ln{padding:9px 0;border-top:var(--line)}
+.alr li.tn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}
+.alr li.tn b{color:inherit}
+.alr a{display:flex;align-items:center;min-height:44px;border-top:var(--line);color:var(--blue);font-weight:700}
+@keyframes inl{from{transform:translateX(46px);opacity:0}}
+@keyframes inr{from{transform:translateX(-46px);opacity:0}}
+main.inl>:is(.card,.pair){animation:inl .26s ease-out}
+main.inr>:is(.card,.pair){animation:inr .26s ease-out}
+
+/* Phones set to large text */
+body.large .meta{font-size:.95em}
+body.large .dn,body.large .today{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.large #dial{order:0;grid-column:1/-1}
+body.large .hd{margin-bottom:0;order:-1}
+body.large .today>svg:first-child,body.large #week .tr{display:none}
+body.large #week li{grid-template-columns:clamp(42px,12vw,64px) minmax(0,1fr) auto}
+body.large #week .rg{grid-template-columns:auto;gap:0;text-align:right}
+body.large #week .rg b:last-child{order:-1}
+body.large .top{grid-template-columns:minmax(0,1fr)}
+body.large .top svg{width:64px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-h2,.n,.two .key b,#dial text{font-family:Poster,"Arial Narrow",sans-serif!important;font-weight:400!important;letter-spacing:.03em!important}h2{font-size:clamp(19px,4.4vw,30px)}#dial text{font-size:16px!important}
-.since{display:block}.since .count{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 14px;text-align:left}.since #cd{--fs:clamp(32px,10vw,80px);margin:0}
 </style></head><body><div id="rain" aria-hidden="true" hidden><i></i></div><div id="snow" aria-hidden="true" hidden><i></i></div><div id="strip" aria-hidden="true"></div><span id="probe" aria-hidden="true" data-w="177.859375">Since the Winter Solstice</span><main>
 
-<style>
-header{color:#fff;text-shadow:0 1px 6px #0a1c47cc;padding:0 4px}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.meta{font-weight:600;font-size:1.1em}
-</style>
 <header><h1 class="vh">Plum Island Sunlight Timer</h1><p class="meta" id="date"></p><div id="dots" role="group" aria-label="Pages"><button type="button" aria-label="Today" aria-pressed="true"></button><button type="button" aria-label="This week" aria-pressed="false"></button><button type="button" id="adot" aria-label="Alerts" aria-pressed="false"></button></div></header>
 
-<style>
-.two{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,1.6vw,14px)}
-.dn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);align-items:end;gap:4px}.dn{position:relative}.hd{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}#hilo{position:absolute;right:clamp(12px,2.4vw,22px);top:clamp(10px,2vw,18px);display:grid;gap:2px;text-align:right}.two #hilo b{font-size:1.45em;line-height:1.05}#hi{color:#a83814!important}#lo{color:#1f4a63!important}
-#dial{display:block;width:100%;max-width:320px;margin:auto}#dial text{font:600 13.500px "Source Sans 3",system-ui,sans-serif;fill:var(--navy);text-anchor:middle}
-.dn .hd{margin-bottom:-1.1em}.dn .key{display:contents}.dn .key span{white-space:nowrap}.dn .key span:first-child{order:1}.dn #dial{order:2}.dn .key span:last-child{order:3;text-align:right}body.large .dn{grid-template-columns:repeat(2,minmax(0,1fr))}body.large .dn #dial{order:0;grid-column:1/-1}body.large .dn .hd{margin-bottom:0;order:-1}.key{display:grid;gap:clamp(12px,3vw,24px)}.two .key b{display:block;font-size:clamp(20px,6.3vw,50px);white-space:nowrap;line-height:1.1;letter-spacing:-.02em}.key span{white-space:nowrap}.two .key b{color:var(--navy)}.tide{display:flex;flex-direction:column}.tide ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px clamp(18px,5vw,44px)}body.large .tide ul{grid-template-columns:minmax(0,1fr)}.key i{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.3em}
-.two ul{list-style:none;margin-top:6px}.two li{display:flex;flex-wrap:wrap;justify-content:space-between;line-height:1.5}
-.two b{color:var(--green)}
-#wave{display:block;--p:clamp(12px,2.4vw,22px);width:calc(100% + 2*var(--p));margin:2px calc(-1*var(--p)) 0}#wave text{font:600 1em "Source Sans 3",system-ui,sans-serif;text-anchor:middle}#water{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;padding-top:6px;border-top:1px solid #0a1c4726;font-weight:600}.two #water b{color:#0a4f86;font-size:1.45em;line-height:1}#tnow{margin-top:8px;font-weight:600}
-</style>
-<div class="two">
- <section class="card dn"><div class="hd"><h2 id="sky">Today</h2><p id="hilo" hidden><b id="hi" role="img"></b><b id="lo" role="img"></b></p></div>
+<section class="card dn"><div class="hd"><h2 id="sky">Today</h2><p id="hilo" hidden><b id="hi" role="img"></b><b id="lo" role="img"></b></p></div>
  <svg id="dial" viewBox="0 0 200 200" role="img"></svg>
  <p class="key"><span>Sunrise<b id="kr"></b></span><span>Sunset<b id="ks"></b></span></p></section>
-</div>
 
-
-<style>
-.today{display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr);gap:clamp(8px,2vw,20px);align-items:center;text-align:center}
-.today svg{width:clamp(34px,10vw,104px);display:block}
-.today .n{--fs:clamp(26px,7.4vw,66px);font-size:var(--fs);margin:3px 0 5px}
-.today>div+div{border-left:2px solid #c98a2b;padding-left:clamp(8px,2vw,20px)}
-#left{grid-column:1/-1;border-top:1px solid #0a1c4726;padding-top:8px;font-weight:600}
-</style>
 <section class="card today">
- <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="28" fill="#e39a35"/><path d="M50 4v11M50 85v11M4 50h11M85 50h11M17.500 17.500l7.800 7.800M74.700 74.700l7.800 7.800M82.500 17.500l-7.800 7.800M25.300 74.700l-7.800 7.800" stroke="#c4502a" stroke-width="5" stroke-linecap="round"/></svg>
+ <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="28" fill="#e39a35"/><path d="M50 4v11M50 85v11M4 50h11M85 50h11M17.5 17.5l7.8 7.8M74.7 74.7l7.8 7.8M82.5 17.5l-7.8 7.8M25.3 74.7l-7.8 7.8" stroke="#c4502a" stroke-width="5" stroke-linecap="round"/></svg>
  <div><h2>Today’s Daylight</h2><p class="n" id="len"></p><p><em id="rs"></em></p></div>
  <div><h2 id="mh"></h2><p class="n" id="diff"></p><p><em>vs. yesterday</em></p></div>
  <p id="left"></p>
 </section>
 
-<style>
-.since{background:#17293be6;color:#fff;display:grid;}
-.since .n{color:var(--gold);--fs:clamp(34px,11vw,92px);font-size:var(--fs);margin-top:2px}
-.since .hand{font:700 clamp(17px,4.4vw,31px)/1.15 Kalam,cursive;font-size:clamp(20px,5.2vw,36px)}
-</style>
-<style>
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.6vw,14px)}
-.pair .since{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;text-align:center;padding-inline:8px}
-.pair svg{display:block;width:100%;max-width:210px;height:auto}.pair .n{--fs:clamp(30px,9vw,72px);font-size:var(--fs);margin:0}.pair .since>*{max-width:100%}
-.pair .hand{font-size:clamp(17px,4.6vw,32px)}
-</style>
 <div class="pair"><section class="card since"><p class="hand" id="hand"></p>
-<svg viewBox="0 0 150 66" aria-hidden="true"><path d="M8 62H142" stroke="#5fa09a" stroke-width="4" stroke-linecap="round"/><path d="M75 62V34M40 62V46M110 62V46" stroke="#5fa09a" stroke-width="3.500"/><path d="M75 58C62 58 56 50 54 42 65 43 73 48 75 58ZM75 58C88 58 94 50 96 42 85 43 77 48 75 58Z" fill="#2f7a78"/><path d="M75 36C60 34 56 20 60 8L68 16 75 4 82 16 90 8C94 20 90 34 75 36Z" fill="#e8892b"/><path d="M75 36C68 30 68 18 75 4 82 18 82 30 75 36Z" fill="#f4b244"/><path d="M40 48C31 47 29 38 31 31L36 36 40 28 44 36 49 31C51 38 49 47 40 48ZM110 48C101 47 99 38 101 31L106 36 110 28 114 36 119 31C121 38 119 47 110 48Z" fill="#c4502a"/><path d="M40 48C36 44 36 36 40 28 44 36 44 44 40 48ZM110 48C106 44 106 36 110 28 114 36 114 44 110 48Z" fill="#e8892b"/></svg>
+<svg viewBox="0 0 150 66" aria-hidden="true"><path d="M8 62H142" stroke="#5fa09a" stroke-width="4" stroke-linecap="round"/><path d="M75 62V34M40 62V46M110 62V46" stroke="#5fa09a" stroke-width="3.5"/><path d="M75 58C62 58 56 50 54 42 65 43 73 48 75 58ZM75 58C88 58 94 50 96 42 85 43 77 48 75 58Z" fill="#2f7a78"/><path d="M75 36C60 34 56 20 60 8L68 16 75 4 82 16 90 8C94 20 90 34 75 36Z" fill="#e8892b"/><path d="M75 36C68 30 68 18 75 4 82 18 82 30 75 36Z" fill="#f4b244"/><path d="M40 48C31 47 29 38 31 31L36 36 40 28 44 36 49 31C51 38 49 47 40 48ZM110 48C101 47 99 38 101 31L106 36 110 28 114 36 119 31C121 38 119 47 110 48Z" fill="#c4502a"/><path d="M40 48C36 44 36 36 40 28 44 36 44 44 40 48ZM110 48C106 44 106 36 110 28 114 36 114 44 110 48Z" fill="#e8892b"/></svg>
 <p class="n" id="cd"></p><p id="cw"></p></section>
 <section class="card since"><p class="hand" id="mname"></p><svg id="moon" viewBox="0 0 150 66" role="img"></svg><p class="n" id="md"></p><p id="mw"></p></section></div>
 
-
-<style>
-.temp{color:#fff;padding-block:8px}
-.temp .say{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-#deg{--fs:clamp(28px,6vw,44px);font-size:var(--fs)}#feel{text-align:right}
-.temp .say{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.bar{position:relative;height:14px;margin:10px 15px 8px;border-radius:9px;border:2px solid #fff;background:linear-gradient(90deg,#5c9fb0 25%,#9cc4b4 25% 50%,#f1d493 50% 75%,#d8662e 75%)}
-.bar i{position:absolute;z-index:3;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--navy);transform:translate(-50%,-50%)}
-.ticks{display:flex;justify-content:space-between;padding:0 4px;font-weight:600;font-size:14px;line-height:1}.ticks span{width:22px;text-align:center}
-</style>
 <section class="card temp" id="temp" hidden>
  <div class="say"><p class="n" id="deg"></p><p id="feel"></p></div>
  <div class="bar" aria-hidden="true"><i id="pin"></i></div>
  <div class="ticks" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
 </section>
 
-<div class="two"><section class="card tide" id="tide"><h2>Tides Today</h2><svg id="wave" role="img"></svg><p id="tnow"></p><p id="water" hidden>Water <b id="wt"></b></p></section></div>
+<section class="card tide" id="tide"><h2>Tides Today</h2><svg id="wave" role="img"></svg><p id="tnow"></p><p id="water" hidden>Water <b id="wt"></b></p></section>
 
-
-
-<style>
-body{touch-action:pan-y pinch-zoom}#week{display:none}body.wk #week{display:block}body.wk main>:not(header,#week,.ice){display:none}
-#week h2{margin-bottom:2px}#week ul{list-style:none}
-#week li{display:grid;grid-template-columns:clamp(42px,12vw,64px) minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:0 clamp(10px,3vw,22px);padding:8px 0;border-top:1px solid #0a1c4726}#week li:first-child{border:0}
-#week svg{display:block;width:100%;height:auto}#week .dy{display:block;font:400 clamp(21px,5.6vw,32px)/1.1 Poster,"Arial Narrow",sans-serif;letter-spacing:.03em}#week .wd{display:block}
-#week .rg{display:grid;grid-template-columns:2.1em minmax(0,1fr) 2.1em;gap:6px;align-items:center;font-weight:700;font-size:1.12em}#week .rg b:first-child{color:#1f4a63;text-align:right}#week .rg b:last-child{color:#a83814}
-#week .tr{position:relative;height:8px;border-radius:4px;background:#0a1c471f}#week .tr i{position:absolute;top:0;bottom:0;border-radius:4px}
-body.large #week li{grid-template-columns:clamp(42px,12vw,64px) minmax(0,1fr) auto}body.large #week .tr{display:none}body.large #week .rg{grid-template-columns:auto;gap:0;text-align:right}body.large #week .rg b:last-child{order:-1}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px}body.large .meta{font-size:.95em}
-#dots{display:flex;background:#17293bb3;border-radius:12px;height:22px;padding:0 5px;margin-left:auto}
-#dots button{position:relative;width:21px;min-height:22px;height:22px;padding:0;border:0;background:none}#dots button::before{content:"";position:absolute;inset:-13px -8px}#dots button::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.500px;border-radius:50%;background:#f7e6bd66}#dots button[aria-pressed=true]::after{background:var(--gold)}
-@keyframes inl{from{transform:translateX(46px);opacity:0}}@keyframes inr{from{transform:translateX(-46px);opacity:0}}main.inl>.card,main.inl>.two,main.inl>.pair{animation:inl .26s ease-out}main.inr>.card,main.inr>.two,main.inr>.pair{animation:inr .26s ease-out}
-</style>
 <section class="card" id="week"><h2>This Week</h2><ul id="wl"></ul><p id="wn" hidden>The forecast can’t be reached right now.</p></section>
 
-<style>
-.alr{display:none}body.al .alr{display:block}body.al main>:not(header,.alr,.ice){display:none}
-.alr .top{display:grid;grid-template-columns:clamp(52px,14vw,78px) minmax(0,1fr);gap:clamp(12px,3vw,20px);align-items:center;margin:8px 0}.alr .top svg{display:block;width:100%}
-.alr .big{font:400 clamp(25px,7vw,42px)/1.05 Poster,"Arial Narrow",sans-serif;letter-spacing:.03em}.alr .big.hot,.alr li b{color:#a83814}
-.alr ul{list-style:none}.alr li{padding:9px 0;border-top:1px solid #0a1c4726}.alr li b{display:block;font:400 clamp(21px,5.6vw,32px)/1.1 Poster,"Arial Narrow",sans-serif;letter-spacing:.03em}.alr li span{display:block}.alr li.tn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}.alr li.tn b{color:inherit}
-.alr .ln{padding:9px 0;border-top:1px solid #0a1c4726}.alr a{display:flex;align-items:center;min-height:44px;border-top:1px solid #0a1c4726;color:var(--blue);font-weight:700}
-body.large .alr .top{grid-template-columns:minmax(0,1fr)}body.large .alr .top svg{width:64px}
-#dots #adot.on::after{background:#ff6a3d}#dots #adot.on[aria-pressed=true]::after{box-shadow:0 0 0 2px var(--gold)}
-</style>
 <section class="card alr"><h2>Refuge Parking</h2><div class="top"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="4" y="4" width="52" height="52" rx="8" fill="#1f5a5e"/><path d="M23 47V14H33A10 10 0 0 1 33 34H23" fill="none" stroke="#f7e6bd" stroke-width="7"/></svg><div><p class="big" id="pbig"></p><p id="psay"></p></div></div><ul id="rl"></ul><p class="ln">Based on the refuge’s usual busy times, not a live count. When the lots are full you can still go in on foot or by bike, but you can’t wait in line.</p><p class="ln" id="pbeach" hidden>Most of the refuge beach is closed for nesting plovers from April 1 to mid-August. A small section at Lot 1 stays open.</p><p class="ln" id="phrs"></p><a href="https://www.facebook.com/ParkerRiverNWR/" target="_blank" rel="noopener">Refuge posts on Facebook</a><a href="tel:+19784655753">Call the refuge: 978-465-5753</a></section>
 <section class="card alr"><h2>Weather Alerts</h2><div class="top"><svg id="aflag" viewBox="0 0 60 60" aria-hidden="true"></svg><div><p class="big" id="abig"></p><p id="aat"></p></div></div><ul id="al"></ul><a href="https://forecast.weather.gov/MapClick.php?lat=42.815&amp;lon=-70.819" target="_blank" rel="noopener">See live alerts at weather.gov</a></section>
 <section class="card alr"><h2>Power</h2><div class="top"><svg id="plight" viewBox="0 0 60 60" role="img"></svg><div><p class="big" id="wbig"></p><p id="wat"></p></div></div><ul id="wtl"></ul><p class="ln">The light is red when at least 1 in 100 customers in either town is out. Plum Island is part of both towns, so your own street can differ.</p><a href="https://outagemap.ma.nationalgridus.com/" target="_blank" rel="noopener">See the live National Grid map</a><a href="tel:+18003223223">Report an outage: 800-322-3223</a></section>
@@ -159,42 +210,41 @@ const dayOf=ms=>{const p=parts(ms);return Date.UTC(p.year,p.month-1,p.day)/D};
 const mins=ms=>{const p=parts(ms);return p.hour*60+p.minute};
 const clock=ms=>new Date(ms).toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
 const fmt=(n,o)=>new Date(n*D).toLocaleDateString('en-US',{timeZone:'UTC',...o});
-const md=n=>fmt(n,{month:'long',day:'numeric'}),yr=n=>new Date(n*D).getUTCFullYear();
-const off=n=>mod(mins(n*D+D/2)-720,1440);
+const yr=n=>new Date(n*D).getUTCFullYear();
 function season(y,deg){let t=Date.UTC(y,0,1)+mod(deg-280.5,360)/360*365.2422*D;for(let i=0;i<8;i++)t+=(mod(deg-sun(t).lam+180,360)-180)/360*365.2422*D;return dayOf(t)}
+const midnight=n=>n*D+(720-mins(n*D+D/2))*6e4,iso=n=>new Date(n*D).toISOString().slice(0,10); // Eastern midnight; 2026-12-29
+const ok=v=>typeof v==='number'&&isFinite(v),f1=n=>n.toFixed(1),when=t=>new Date(t).toLocaleString('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'});
+const isWet=w=>/rain|(?<!snow )shower|drizzle/i.test(w),isSnow=w=>/snow|flurr|blizzard|sleet|wintry/i.test(w);
+const dice=k=>()=>(k=k*16807%2147483647)/2147483647; // same "random" numbers every time, so the drawings hold still
+const svgUrl=(w,h,body)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`)}")`;
+const make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
 const hm=s=>`${Math.floor(Math.round(s/60)/60)}h ${String(Math.round(s/60)%60).padStart(2,'0')}m`;
-const ms_=s=>{s=Math.abs(s);const m=Math.floor(s/60),r=s%60;return m?(r?`${m} min ${r} sec`:`${m} min`):`${r} sec`};
-const sg=s=>(s<0?'−':'+')+ms_(s);
-
 const short=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h}h ${String(m).padStart(2,'0')}m`:m?`${m}m ${String(s%60).padStart(2,'0')}s`:`${s} sec`};
 const delta=s=>(s<0?'−':'+')+short(Math.abs(s));
 const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));
 function mix(alt,ks){let i=1;while(i<ks.length-1&&alt>ks[i][0])i++;const[a,A]=ks[i-1],[b,B]=ks[i],t=Math.min(1,Math.max(0,(alt-a)/(b-a))),q=hex(B);return`rgb(${hex(A).map((v,j)=>Math.round(v+(q[j]-v)*t))})`}
-let today,base,S0;
+let today,t0,t1; // today's day number, and when it starts and ends
 function render(){
- const n=today=dayOf(Date.now()),d=day(n),y=yr(n),s=season(y,270);S0=n>=s?s:season(y-1,270);base=day(S0).len;
- const df=d.len-day(n-1).len,g=Math.max(0,d.len-base),k=n-S0,up=k>0&&n<=season(yr(S0)+1,90);
+ const n=today=dayOf(Date.now()),d=day(n),df=d.len-day(n-1).len;t0=midnight(n);t1=midnight(n+1);
  $('date').textContent=fmt(n,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  $('len').textContent=hm(d.len);$('rs').textContent=`${Math.round(d.len/864)}% of the day`;
  $('mh').textContent=df<0?'Less Sun Today':'More Sun Today';$('diff').textContent=delta(df);$('diff').style.color=df<0?'#8f2c08':'var(--green)';
- 
  const Y=yr(n),sp=season(Y,0),su=season(Y,90),toSummer=n>=sp&&n<su,goal=toSummer?su:n<sp?sp:season(Y+1,0),left=goal-n,name=toSummer?'Summer':'Spring';
  $('hand').textContent=n===sp?'Spring is here!':n===su?'Summer is here!':`Onward to ${name}!`;$('cd').textContent=`${left} ${left===1?'day':'days'}`;$('cw').textContent=`until ${name.toLowerCase()}, ${fmt(goal,{month:'short',day:'numeric'})}`;
  dial();moon();
- tides();
 }
 // The picture in the middle: sun and moon in the flat style of 1930s park posters.
 // The dividing line moves so that the sun side covers exactly today's share of daylight.
 const splitAt=f=>{let a=-1,b=1;for(let i=0;i<40;i++){const t=(a+b)/2;.5+(t*Math.sqrt(1-t*t)+Math.asin(t))/Math.PI<f?a=t:b=t}return 100+76*a};
 // The man in the moon: the sun's sunglasses, nose and smile line up across the dividing line
-const MOONMAN=`<circle cx="100" cy="94" r="44" fill="#f4e6c4"/><path d="M116 53A44 44 0 0 1 100 138Q146 112 116 53Z" fill="#d6c9a3"/><circle cx="117" cy="62" r="4" fill="#d6c9a3"/><circle cx="103" cy="57" r="2.500" fill="#d6c9a3"/><circle cx="80" cy="63" r="3.500" fill="#d6c9a3"/>
+const MOONMAN=`<circle cx="100" cy="94" r="44" fill="#f4e6c4"/><path d="M116 53A44 44 0 0 1 100 138Q146 112 116 53Z" fill="#d6c9a3"/><circle cx="117" cy="62" r="4" fill="#d6c9a3"/><circle cx="103" cy="57" r="2.5" fill="#d6c9a3"/><circle cx="80" cy="63" r="3.5" fill="#d6c9a3"/>
 <path d="M99 86 110 109Q103 114 93 110Z" fill="#b9ab82"/>
 <path d="M53 81H91L88 95 80 102H65L57 95Z" fill="#17293b"/><path d="M109 81H147L143 95 135 102H120L112 95Z" fill="#17293b"/><path d="M88 83H112" stroke="#17293b" stroke-width="5"/><path d="M62 84H70L63 97 60 94ZM74 84H78L69 101H66Z" fill="#9cc3d6"/><path d="M118 84H126L119 97 116 94ZM130 84H134L125 101H122Z" fill="#9cc3d6"/>
 <path d="M76 114Q100 134 124 114Q100 122 76 114Z" fill="#17293b"/>`;
 function face(f){
  const X=splitAt(f),dx=Math.sqrt(76*76-(X-100)**2),P=(q,R)=>`${(100+R*Math.sin(q)).toFixed(1)} ${(94-R*Math.cos(q)).toFixed(1)}`;
  let beams='',st='';for(let i=0;i<16;i++){const z=i/16*2*Math.PI;beams+=`M100 94L${P(z-.1,95)}L${P(z+.1,95)}Z`}
- for(const[x,y,k]of[[111.9,34.2,3.000],[135.6,40.8,5.000],[150.7,60.1,3.500],[162.8,81.5,5.500],[160.8,106.1,3.500]])st+=`M${x} ${y-k}L${x+k*.3} ${y-k*.3} ${x+k} ${y} ${x+k*.3} ${y+k*.3} ${x} ${y+k} ${x-k*.3} ${y+k*.3} ${x-k} ${y} ${x-k*.3} ${y-k*.3}Z`;
+ for(const[x,y,k]of[[111.9,34.2,3.000],[135.6,40.8,5.000],[150.7,60.1,3.5],[162.8,81.5,5.5],[160.8,106.1,3.5]])st+=`M${x} ${y-k}L${x+k*.3} ${y-k*.3} ${x+k} ${y} ${x+k*.3} ${y+k*.3} ${x} ${y+k} ${x-k*.3} ${y+k*.3} ${x-k} ${y} ${x-k*.3} ${y-k*.3}Z`;
  const sea=(c1,c2,c3)=>`<path d="M20 146H180V180H20Z" fill="${c1}"/><path d="M20 157Q40 151 60 157T100 157 140 157 180 157V180H20Z" fill="${c2}"/><path d="M62 151H88M96 153H132M80 164H112M120 163H140" stroke="${c3}" stroke-width="2"/>`;
  return `<defs><clipPath id="disc"><circle cx="100" cy="100" r="76"/></clipPath><clipPath id="cs"><rect x="0" y="0" width="${X}" height="200"/></clipPath><clipPath id="cm"><rect x="${X}" y="0" width="${200-X}" height="200"/></clipPath></defs><g clip-path="url(#disc)">
  <g clip-path="url(#cs)"><path d="M20 20H180V180H20Z" fill="#f1d493"/><path d="${beams}" fill="#e39a35"/><circle cx="100" cy="94" r="51" fill="#f7e6bd"/>${sea('#2f7a78','#1f5a5e','#f1d493')}
@@ -203,14 +253,14 @@ function face(f){
   <path d="M76 114Q100 134 124 114Q100 122 76 114Z" fill="#6d2417"/></g>
  <g clip-path="url(#cm)"><path d="M20 20H180V180H20Z" fill="#17293b"/><path d="${beams}" fill="#2f566b"/><circle cx="100" cy="94" r="51" fill="#8fa9b5"/><path d="${st}" fill="#f7e6bd"/>${sea('#1d4650','#122f3c','#d9cfa8')}
   ${MOONMAN}</g>
- <path d="M${X} ${100-dx}V${100+dx}" stroke="#f7e6bd" stroke-width="2"/></g><circle cx="100" cy="100" r="77" fill="none" stroke="#f7e6bd" stroke-width="2.500"/>`}
+ <path d="M${X} ${100-dx}V${100+dx}" stroke="#f7e6bd" stroke-width="2"/></g><circle cx="100" cy="100" r="77" fill="none" stroke="#f7e6bd" stroke-width="2.5"/>`}
 // 24-hour clock: noon at the top, midnight at the bottom, gold while the sun is up
 function dial(){
  const d=day(today),now=Date.now(),g=t=>(mins(t)-720)/1440*2*Math.PI,xy=(q,R)=>`${(100+R*Math.sin(q)).toFixed(1)} ${(100-R*Math.cos(q)).toFixed(1)}`,a=g(d.rise),b=g(d.set),q=g(now),up=now>=d.rise&&now<d.set,pct=Math.round(d.len/864);
- $('dial').innerHTML=`<defs><path id="np" d="M16.300 100A83.700 83.700 0 0 1 183.700 100"/><path id="mp" d="M7.700 100A92.300 92.300 0 0 0 192.300 100"/></defs>
+ $('dial').innerHTML=`<defs><path id="np" d="M16.3 100A83.7 83.7 0 0 1 183.7 100"/><path id="mp" d="M7.7 100A92.3 92.3 0 0 0 192.3 100"/></defs>
  <circle cx="100" cy="100" r="88" fill="none" stroke="#17293b" stroke-width="18"/><path d="M${xy(a,88)}A88 88 0 ${b-a>Math.PI?1:0} 1 ${xy(b,88)}" fill="none" stroke="#e39a35" stroke-width="18"/>
  <text><textPath href="#np" startOffset="50%">Noon</textPath></text><text style="fill:#fff"><textPath href="#mp" startOffset="50%">Midnight</textPath></text>
- ${face(d.len/86400)}<circle cx="${xy(q,88).replace(' ','" cy="')}" r="7.500" fill="#fffdf8" stroke="${up?'#c4502a':'#5fa09a'}" stroke-width="3.500"/>`;
+ ${face(d.len/86400)}<circle cx="${xy(q,88).replace(' ','" cy="')}" r="7.5" fill="#fffdf8" stroke="${up?'#c4502a':'#5fa09a'}" stroke-width="3.5"/>`;
  $('kr').textContent=clock(d.rise);$('ks').textContent=clock(d.set);
  $('dial').setAttribute('aria-label',`24-hour dial around a poster-style sun and man in the moon sharing one pair of sunglasses, divided to match: ${hm(d.len)} of sun, ${hm(86400-d.len)} of night. The marker shows the time now.`);
 }
@@ -228,34 +278,34 @@ function moonDisc(x,y,r,a){
 // The same moon man, whole, shown only on the day of the full moon
 const moonFace=()=>`<g transform="translate(75 33) scale(${29/44}) translate(-100 -94)">${MOONMAN}</g>`;
 function moon(){
- const now=Date.now(),t0=today*D+(720-mins(today*D+D/2))*6e4,a=moonAngle(now),full=nextFull(t0),fd=dayOf(full),left=fd-today;
+ const now=Date.now(),a=moonAngle(now),full=nextFull(t0),fd=dayOf(full),left=fd-today;
  const near=(q,w)=>Math.abs(mod(a-q+180,360)-180)<w,name=left===0?'Full moon':near(0,6.1)?'New moon':near(90,6.1)?'First quarter':near(270,6.1)?'Last quarter':a<90?'Waxing crescent':a<180?'Waxing gibbous':a<270?'Waning gibbous':'Waning crescent';
  // today's moon large in the middle, with the moon a week ago and a week from now on either side
  const prev=mod(a-90,360),next=mod(a+90,360),c=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#cdbf98" opacity=".6"/>`;
- $('moon').innerHTML=`<path d="M4 33H146" stroke="#5fa09a" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>${moonDisc(18,33,12,prev)}${moonDisc(132,33,12,next)}<circle cx="75" cy="33" r="33" fill="#17293b"/>${left===0?moonFace():`${moonDisc(75,33,29,a)}<g>${c(66,24,4.500)}${c(82,40,5.500)}${c(70,45,3)}${c(86,22,3)}</g>`}`;
+ $('moon').innerHTML=`<path d="M4 33H146" stroke="#5fa09a" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>${moonDisc(18,33,12,prev)}${moonDisc(132,33,12,next)}<circle cx="75" cy="33" r="33" fill="#17293b"/>${left===0?moonFace():`${moonDisc(75,33,29,a)}<g>${c(66,24,4.5)}${c(82,40,5.5)}${c(70,45,3)}${c(86,22,3)}</g>`}`;
  $('moon').setAttribute('aria-label',`${name}, ${Math.round((1-Math.cos(a*R))*50)}% lit. Smaller moons show about a week ago and a week from now.`);
  $('mname').textContent=name;
  $('md').textContent=left===0?'Tonight':`${left} ${left===1?'day':'days'}`;
  $('mw').textContent=left===0?'look up!':`to full moon, ${fmt(fd,{month:'short',day:'numeric'})}`;
 }
 function tick(){
- const now=Date.now();if(dayOf(now)!==today){render();temp();fit()}
+ const now=Date.now();if(now>=t1||now<t0){render();temp()}
  const d=day(today),f=s=>{s=Math.max(0,Math.floor(s/1e3));return`${Math.floor(s/3600)}h ${String(Math.floor(s%3600/60)).padStart(2,'0')}m ${String(s%60).padStart(2,'0')}s`};
  $('left').textContent=now<d.rise?`Sunrise in ${f(d.rise-now)}`:now<d.set?`${f(d.set-now)} of daylight left today`:`Next sunrise in ${f(day(today+1).rise-now)}`;
 }
 // Temperature: the "weather/now" record holds the daily noon reading plus a few days of forecast highs and lows
 // --- Second page: the week's forecast. Swipe left for it, right to come back, or tap the dots.
 function wicon(w){
- const ray=(x,y,r)=>{let o='';for(let i=0;i<8;i++){const q=i*Math.PI/4,c=Math.cos(q),z=Math.sin(q);o+=`M${(x+c*(r+3)).toFixed(1)} ${(y+z*(r+3)).toFixed(1)}L${(x+c*(r+7)).toFixed(1)} ${(y+z*(r+7)).toFixed(1)}`}return`<circle cx="${x}" cy="${y}" r="${r}" fill="#e39a35"/><path d="${o}" stroke="#c4502a" stroke-width="2.500" stroke-linecap="round"/>`};
+ const ray=(x,y,r)=>{let o='';for(let i=0;i<8;i++){const q=i*Math.PI/4,c=Math.cos(q),z=Math.sin(q);o+=`M${(x+c*(r+3)).toFixed(1)} ${(y+z*(r+3)).toFixed(1)}L${(x+c*(r+7)).toFixed(1)} ${(y+z*(r+7)).toFixed(1)}`}return`<circle cx="${x}" cy="${y}" r="${r}" fill="#e39a35"/><path d="${o}" stroke="#c4502a" stroke-width="2.5" stroke-linecap="round"/>`};
  const cloud=(x,y,k,a,b)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M8 24A8 8 0 0 1 9 8 11 11 0 0 1 30 6 9 9 0 0 1 32 24Z" fill="${a}"/><path d="M8 24A8 8 0 0 1 4 9Q10 18 38 19A9 9 0 0 1 32 24Z" fill="${b}"/></g>`;
- const drops=xs=>xs.map(([x,y])=>`<path d="M${x} ${y}l-3 8" stroke="#2f7fa6" stroke-width="3" stroke-linecap="round"/>`).join(''),flakes=xs=>xs.map(([x,y])=>`<path d="M${x-3.5} ${y}h7M${x-1.8} ${y-3}l3.600 6M${x+1.8} ${y-3}l-3.600 6" stroke="#3f86a8" stroke-width="1.700" stroke-linecap="round"/>`).join('');
- const G=['#8aa2ae','#5c7484'],L=['#b9cad1','#8aa2ae'],top=c=>cloud(3,4,1.02,...c),sn=/snow|flurr|blizzard|sleet|wintry/i.test(w),ra=/rain|(?<!snow )shower|drizzle/i.test(w),hv=/heavy|blizzard/i.test(w);let o;
+ const drops=xs=>xs.map(([x,y])=>`<path d="M${x} ${y}l-3 8" stroke="#2f7fa6" stroke-width="3" stroke-linecap="round"/>`).join(''),flakes=xs=>xs.map(([x,y])=>`<path d="M${x-3.5} ${y}h7M${x-1.8} ${y-3}l3.6 6M${x+1.8} ${y-3}l-3.6 6" stroke="#3f86a8" stroke-width="1.7" stroke-linecap="round"/>`).join('');
+ const G=['#8aa2ae','#5c7484'],L=['#b9cad1','#8aa2ae'],top=c=>cloud(3,4,1.02,...c),sn=isSnow(w),ra=isWet(w),hv=/heavy|blizzard/i.test(w);let o;
  if(/thunder|storm/i.test(w)&&!sn)o=top(G)+'<path d="M26 26 17 38H23L20 47 32 34H25L29 26Z" fill="#e39a35"/>'+drops([[12,33],[38,33]]);
  else if(sn&&ra)o=top(G)+drops([[13,33],[35,33]])+flakes([[23,38],[42,41]]);
  else if(sn)o=top(L)+flakes(hv?[[10,35],[22,34],[34,35],[16,43],[28,43],[40,43]]:[[13,36],[24,42],[35,36]]);
  else if(ra)o=top(hv?G:L)+drops(hv?[[12,31],[20,36],[28,31],[36,36],[43,31]]:[[15,33],[26,36],[37,33]]);
- else if(/fog|haze|mist/i.test(w))o=top(L)+'<path d="M6 35H42M11 42H37" stroke="#8aa2ae" stroke-width="3.500" stroke-linecap="round"/>';
- else if(/wind|breez/i.test(w))o='<path d="M5 18H30A6 6 0 1 0 24 11M5 26H39A6 6 0 1 1 33 33M5 34H22A5 5 0 1 1 17 40" fill="none" stroke="#5c7484" stroke-width="3.500" stroke-linecap="round"/>';
+ else if(/fog|haze|mist/i.test(w))o=top(L)+'<path d="M6 35H42M11 42H37" stroke="#8aa2ae" stroke-width="3.5" stroke-linecap="round"/>';
+ else if(/wind|breez/i.test(w))o='<path d="M5 18H30A6 6 0 1 0 24 11M5 26H39A6 6 0 1 1 33 33M5 34H22A5 5 0 1 1 17 40" fill="none" stroke="#5c7484" stroke-width="3.5" stroke-linecap="round"/>';
  else if(/mostly cloudy/i.test(w))o=ray(32,16,8)+cloud(3,14,1.05,...L);
  else if(/part|mostly|few/i.test(w))o=ray(20,20,10)+cloud(18,22,.74,...L);
  else if(/cloud|overcast/i.test(w))o=cloud(14,6,.8,...G)+cloud(3,14,1,...L);
@@ -264,25 +314,25 @@ function wicon(w){
  return`<svg viewBox="0 0 48 48" aria-hidden="true">${o}</svg>`;
 }
 function week(){
- const t0=new Date(today*D).toISOString().slice(0,10),ok=v=>typeof v==='number'&&isFinite(v),ds=(wx&&Array.isArray(wx.days)?wx.days:[]).filter(q=>q&&typeof q.d==='string'&&q.d>=t0&&ok(q.hi)&&ok(q.lo)).slice(0,7);
+ const d0=iso(today),ds=days().filter(q=>q.d>=d0&&ok(q.hi)&&ok(q.lo)).slice(0,7);
  $('wn').hidden=!!ds.length;const lo=Math.min(...ds.map(q=>q.lo)),hi=Math.max(...ds.map(q=>q.hi)),sp=hi-lo||1;
  const st=[[15,79,147,181],[42,95,160,154],[62,244,178,68],[85,196,80,42]],col=t=>{let i=1;while(i<3&&t>st[i][0])i++;const a=st[i-1],b=st[i],k=Math.max(0,Math.min(1,(t-a[0])/(b[0]-a[0])));return`rgb(${[1,2,3].map(n=>Math.round(a[n]+(b[n]-a[n])*k))})`};
  $('wl').replaceChildren(...ds.map(q=>{const li=document.createElement('li'),w=String(q.w||'').trim().slice(0,16);
   li.innerHTML=`${wicon(w)}<div><span class="dy"></span><span class="wd"></span></div><div class="rg" role="img"><b>${Math.round(q.lo)}°</b><span class="tr"><i style="left:${((q.lo-lo)/sp*100).toFixed(1)}%;right:${((hi-q.hi)/sp*100).toFixed(1)}%;background:linear-gradient(90deg,${col(q.lo)},${col(q.hi)})"></i></span><b>${Math.round(q.hi)}°</b></div>`;
-  li.querySelector('.dy').textContent=q.d===t0?'Today':new Date(q.d+'T12:00Z').toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'});li.querySelector('.wd').textContent=w;
+  li.querySelector('.dy').textContent=q.d===d0?'Today':new Date(q.d+'T12:00Z').toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'});li.querySelector('.wd').textContent=w;
   li.querySelector('.rg').setAttribute('aria-label',`High ${Math.round(q.hi)}, low ${Math.round(q.lo)}`);return li}));
 }
 // --- Third page: weather alerts ("alerts" in the weather/now record) and parking at the Parker River refuge
 function alerts(){
- const now=Date.now(),a=wx&&wx.alerts,r=wx&&wx.refuge,ok=v=>typeof v==='number'&&isFinite(v),when=t=>new Date(t).toLocaleString('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'});
+ const now=Date.now(),a=wx&&wx.alerts,r=wx&&wx.refuge;
  const list=q=>(q&&Array.isArray(q.items)?q.items:[]).filter(e=>e&&typeof e.n==='string'&&(!ok(e.to)||e.to>now)).slice(0,8);
- const row=q=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=q.n;li.append(b);for(const t of[ok(q.from)&&q.from>now?`Starts ${when(q.from)}`:'',ok(q.to)?`Until ${when(q.to)}`:'',typeof q.say==='string'?q.say:''])if(t){const s=document.createElement('span');s.textContent=t;li.append(s)}return li};
+ const row=q=>{const li=make('li','');li.append(make('b',q.n));for(const t of[ok(q.from)&&q.from>now?`Starts ${when(q.from)}`:'',ok(q.to)?`Until ${when(q.to)}`:'',typeof q.say==='string'?q.say:''])if(t)li.append(make('span',t));return li};
  const on=list(a),seen=a&&ok(a.at),fresh=seen&&now-a.at<3*36e5;
  $('al').replaceChildren(...on.map(row));$('rl').replaceChildren(...list(r).map(row));
  $('abig').textContent=on.length?`${on.length} ${on.length===1?'alert':'alerts'} for the island`:fresh?'No alerts':'No recent check';$('abig').classList.toggle('hot',!!on.length);
  $('aat').textContent=seen?`Last checked ${when(a.at)}`:'Use the link below for now';
  $('aflag').innerHTML='<path d="M12 4V58" stroke="#17293b" stroke-width="4" stroke-linecap="round"/>'+(on.length?'<path d="M14 7H54V41H14Z" fill="#c4502a"/><path d="M26 17H42V31H26Z" fill="#17293b"/>':'<path d="M14 7 54 21 14 35Z" fill="#5fa09a"/>');
- const cut=power(now,ok,when);
+ const cut=power(now);
  $('adot').classList.toggle('on',!!on.length||cut);$('adot').setAttribute('aria-label','Alerts'+(on.length?`, ${on.length} in effect`:'')+(cut?', power outage':''));
  // the refuge's own advice: in summer go on a weekday, or before 10 or after 3 on weekends and holidays
  const y=yr(today),wd=n=>new Date(n*D).getUTCDay(),at=(m,d)=>Date.UTC(y,m-1,d)/D,mem=at(5,31)-(wd(at(5,31))+6)%7,lab=at(9,1)+(8-wd(at(9,1)))%7;
@@ -293,15 +343,15 @@ function alerts(){
  const d=day(today);$('phrs').textContent=`Open sunrise to sunset: ${clock(d.rise)} to ${clock(d.set)} today.`;
 }
 // Power: customers out in Newbury and Newburyport, from National Grid's town list. The light goes dark once the reading is 3 hours old.
-function power(now,ok,when){
+function power(now){
  const w=wx&&wx.power,ts=(w&&Array.isArray(w.towns)?w.towns:[]).filter(t=>t&&typeof t.n==='string'&&ok(t.out)&&ok(t.of)&&t.of>0).slice(0,4),has=!!ts.length&&ok(w.at),live=has&&now-w.at<3*36e5,red=live&&ts.some(t=>t.out/t.of>=.01),green=live&&!red;
- const lamp=(y,on,c,g)=>(on?`<circle cx="30" cy="${y}" r="14.500" fill="${c}" opacity=".45"/>`:'')+`<circle cx="30" cy="${y}" r="10.500" fill="${on?c:g}"/>`+(on?`<circle cx="26.500" cy="${y-3.5}" r="3" fill="#fff" opacity=".75"/>`:'');
+ const lamp=(y,on,c,g)=>(on?`<circle cx="30" cy="${y}" r="14.5" fill="${c}" opacity=".45"/>`:'')+`<circle cx="30" cy="${y}" r="10.5" fill="${on?c:g}"/>`+(on?`<circle cx="26.5" cy="${y-3.5}" r="3" fill="#fff" opacity=".75"/>`:'');
  $('plight').innerHTML='<rect x="13" y="1" width="34" height="58" rx="10" fill="#17293b"/>'+lamp(16.5,red,'#ff4326','#4a2a2b')+lamp(43.5,green,'#3ddc6b','#1f4636');
  $('plight').setAttribute('aria-label',red?'Red light':green?'Green light':'Light off');
  $('wbig').textContent=red?'Power outage':green?'Power is on':'No recent reading';$('wbig').classList.toggle('hot',red);
  $('wat').textContent=has?`National Grid, ${when(w.at)}`:'Use the map link below for now';
- $('wtl').replaceChildren(...(has?ts:[]).map(t=>{const li=document.createElement('li'),b=document.createElement('b'),s=document.createElement('span'),q=t.out/t.of*100;li.className='tn';b.textContent=t.n;s.textContent=t.out?`${t.out.toLocaleString('en-US')} of ${t.of.toLocaleString('en-US')} out (${q<1?'under 1':Math.round(q)}%)`:'No one reported out';li.append(b,s);
-  if(t.out&&typeof t.etr==='string'&&t.etr){const e=document.createElement('span');e.style.flexBasis='100%';e.textContent=`Back on: ${t.etr}`;li.append(e)}return li}));
+ $('wtl').replaceChildren(...(has?ts:[]).map(t=>{const li=make('li',''),q=t.out/t.of*100;li.className='tn';li.append(make('b',t.n),make('span',t.out?`${t.out.toLocaleString('en-US')} of ${t.of.toLocaleString('en-US')} out (${q<1?'under 1':Math.round(q)}%)`:'No one reported out'));
+  if(t.out&&typeof t.etr==='string'&&t.etr){const e=make('span',`Back on: ${t.etr}`);e.style.flexBasis='100%';li.append(e)}return li}));
  return red;
 }
 let pg=0;
@@ -316,45 +366,46 @@ addEventListener('touchstart',e=>{one=e.touches.length===1;x=e.touches[0].client
 addEventListener('touchend',e=>{if(!one||e.touches.length)return;const q=e.changedTouches[0],dx=q.clientX-x,dy=q.clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>1.6*Math.abs(dy)&&Date.now()-t<900&&(window.visualViewport?.scale||1)<1.05)go(pg+(dx<0?1:-1))},{passive:true});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(pg+1);if(e.key==='ArrowLeft')go(pg-1)})}
 let wx=null;
+const days=()=>(wx&&Array.isArray(wx.days)?wx.days:[]).filter(q=>q&&typeof q.d==='string');
 function temp(){
  week();alerts();
- icy=false;wet=snowy=0;
- const dd=wx&&(Array.isArray(wx.days)?wx.days:[]).find(q=>q&&q.d===new Date(today*D).toISOString().slice(0,10)),hl=dd&&typeof dd.hi==='number'&&typeof dd.lo==='number';$('hilo').hidden=!hl;$('sky').textContent=dd&&typeof dd.w==='string'&&dd.w.trim()?dd.w.trim().slice(0,16):'Today';wet=dd&&/rain|(?<!snow )shower|drizzle|thunder/i.test(dd.w)?/heavy|thunder/i.test(dd.w)?2:1:0;snowy=dd&&/snow|flurr|blizzard|sleet|wintry/i.test(dd.w)?/heavy|blizzard/i.test(dd.w)?2:1:0;if(hl){$('hi').textContent=Math.round(dd.hi)+'°';$('hi').setAttribute('aria-label','High '+Math.round(dd.hi)+' degrees');$('lo').setAttribute('aria-label','Low '+Math.round(dd.lo)+' degrees');$('lo').textContent=Math.round(dd.lo)+'°'}
- const w=wx&&wx.water,wok=w&&typeof w.temp==='number'&&isFinite(w.temp)&&Date.now()-w.at<72*36e5;$('water').hidden=!wok;if(wok)$('wt').textContent=Math.round(w.temp)+'°F';
- const el=$('temp'),num=x=>typeof x==='number'&&isFinite(x);
- if(!wx){el.hidden=true;ice();return}
- const day0=(Array.isArray(wx.days)?wx.days:[]).find(q=>q&&q.d===new Date(today*D).toISOString().slice(0,10)),fresh=num(wx.temp)&&dayOf(wx.at)===today;
- const v=fresh?wx.temp:day0&&num(day0.hi)?day0.hi:null;
- if(v===null){el.hidden=true;ice();return}
- el.hidden=false;icy=v<36;$('deg').textContent=Math.round(v)+'°F';
- $('feel').textContent=fresh?[String(wx.text||''),'at '+clock(wx.at)].filter(Boolean).join(' · '):'Forecast high today';
- $('pin').style.left=Math.max(0,Math.min(80,v))/80*100+'%';
- el.style.background=mix(Math.max(0,Math.min(80,v)),[[0,'#1f4a63'],[40,'#1f5a5e'],[80,'#a8431f']]).replace('rgb(','rgba(').replace(')',',.84)');
+ const d=days().find(q=>q.d===iso(today)),w=d&&typeof d.w==='string'?d.w.trim():'',hl=!!d&&ok(d.hi)&&ok(d.lo);
+ wet=/thunder/i.test(w)||isWet(w)?/heavy|thunder/i.test(w)?2:1:0;snowy=isSnow(w)?/heavy|blizzard/i.test(w)?2:1:0;
+ $('sky').textContent=w.slice(0,16)||'Today';$('hilo').hidden=!hl;
+ if(hl)for(const[id,name,v]of[['hi','High',d.hi],['lo','Low',d.lo]]){$(id).textContent=Math.round(v)+'°';$(id).setAttribute('aria-label',`${name} ${Math.round(v)} degrees`)}
+ const sea=wx&&wx.water,seaOk=!!sea&&ok(sea.temp)&&Date.now()-sea.at<72*36e5;$('water').hidden=!seaOk;if(seaOk)$('wt').textContent=Math.round(sea.temp)+'°F';
+ const fresh=!!wx&&ok(wx.temp)&&dayOf(wx.at)===today,v=fresh?wx.temp:d&&ok(d.hi)?d.hi:null,el=$('temp');
+ el.hidden=v===null;icy=v!==null&&v<36;
+ if(v!==null){
+  const c=Math.max(0,Math.min(80,v));$('deg').textContent=Math.round(v)+'°F';
+  $('feel').textContent=fresh?[String(wx.text||''),'at '+clock(wx.at)].filter(Boolean).join(' · '):'Forecast high today';
+  $('pin').style.left=c/80*100+'%';
+  el.style.background=mix(c,[[0,'#1f4a63'],[40,'#1f5a5e'],[80,'#a8431f']]).replace('rgb(','rgba(').replace(')',',.84)');
+ }
  fit();
 }
 // Live data: each feed fills in its own part, so one that fails leaves the rest. The last good copy is kept for weak signals.
-let got=0;const KEEP='beachplum-data';
+let got=0,soon=0;const KEEP='beachplum-data';
 try{const q=JSON.parse(localStorage.getItem(KEEP));if(q&&typeof q==='object')wx=q}catch{}
 function add(p){
- const old=wx||{},n={...old,...p},t0=new Date(dayOf(Date.now())*D).toISOString().slice(0,10);
- if(p.days&&old.days)n.days=[...old.days.filter(q=>q&&q.d>=t0&&p.days.length&&q.d<p.days[0].d),...p.days];
+ const old=wx||{},n={...old,...p},d0=iso(dayOf(Date.now()));
+ if(p.days&&old.days)n.days=[...old.days.filter(q=>q&&q.d>=d0&&p.days.length&&q.d<p.days[0].d),...p.days];
  if(p.power&&old.power&&old.power.at>p.power.at)n.power=old.power;
- wx=n;try{localStorage.setItem(KEEP,JSON.stringify(wx))}catch{}temp();
+ wx=n;try{localStorage.setItem(KEEP,JSON.stringify(wx))}catch{}clearTimeout(soon);soon=setTimeout(temp,60); // feeds that arrive together are drawn once
 }
 async function load(){
  got=Date.now();
  try{const f=await Feeds.json('data.json'),p={};if(f.water)p.water=f.water;if(f.power)p.power=f.power;if(f.days&&f.days.length)p.days=f.days;add(p)}catch{}
- for(const k of['now','days','alerts','power'])Feeds[k]().then(add).catch(()=>{});
+ for(const k of['now','days','alerts'])Feeds[k]().then(add).catch(()=>{});
 }
-setInterval(()=>{if(!document.hidden&&Date.now()-got>9*6e4)load()},6e4);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-got>3*6e4)load()});
 // Icicles on the page and the temperature bar whenever the temperature shown is below 36
-let icy=false,wet=0,snowy=0; // wet and snowy: 1 when rain or snow is in today's forecast, 2 when it is heavy
+let icy=false,wet=0,snowy=0,drawn=''; // wet and snowy: 1 when rain or snow is in today's forecast, 2 when it is heavy
 function ice(){
+ const key=[icy,wet,snowy,...[...document.querySelectorAll('main,.bar,.card')].map(e=>e.clientWidth)].join();if(key===drawn)return;drawn=key;
  document.querySelectorAll('.ice').forEach(e=>e.remove());document.body.classList.toggle('icy',icy);document.body.classList.toggle('wet',!!wet);document.body.classList.toggle('snowy',!!snowy);snow();rain();if(!icy)return;
- let k=11;const rnd=()=>(k=k*16807%2147483647)/2147483647;
+ const rnd=dice(11),f=f1;
  const hang=(el,at,lo,hi,inset)=>{const W=el.clientWidth;if(!W)return;let x=inset,a='',b='',g='';
-  while(x<W-inset-6){const w=5+rnd()*8,h=lo+(hi-lo)*rnd()**1.6,m=x+w*(.4+rnd()*.2),f=n=>n.toFixed(1);
+  while(x<W-inset-6){const w=5+rnd()*8,h=lo+(hi-lo)*rnd()**1.6,m=x+w*(.4+rnd()*.2);
    a+=`M${f(x-1)} 0C${f(x+w*.25)} ${f(h*.3)} ${f(m-1)} ${f(h*.6)} ${f(m)} ${f(h)}C${f(m+1)} ${f(h*.6)} ${f(x+w*.75)} ${f(h*.3)} ${f(x+w+1)} 0Z`;
    b+=`M${f(m)} 0H${f(x+w+1)}C${f(x+w*.75)} ${f(h*.3)} ${f(m+1)} ${f(h*.6)} ${f(m)} ${f(h)}Z`;
    g+=`M${f(x+w*.3)} 1.5L${f(m-.8)} ${f(h*.55)}`;x+=w*(rnd()<.2?1.9:1)}
@@ -371,10 +422,10 @@ function clouds(m,W,rnd,...c){
 // Snow: flakes drifting down behind the boxes, and a cap of snow piled on top of each one
 function snow(){
  $('snow').hidden=!snowy;if(!snowy)return;
- let k=23;const rnd=()=>(k=k*16807%2147483647)/2147483647,f=n=>n.toFixed(1);
+ const rnd=dice(23),f=f1;
  const flake=(x,y,r)=>[0,60,120].map(a=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 ${-r}V${r}M${-r*.3} ${-r*.85}L0 ${-r*.5} ${r*.3} ${-r*.85}M${-r*.3} ${r*.85}L0 ${r*.5} ${r*.3} ${r*.85}" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>`).join(''),dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".9"/>`;
  const all=[flake(24,34,8),dot(74,22,2.4),flake(96,84,6),dot(44,92,2),dot(12,128,2.8),flake(64,150,8.5),dot(104,166,2.2),flake(20,204,6),dot(84,212,2.8),dot(50,196,1.8),dot(100,40,1.8),dot(30,66,2.4),flake(104,206,5.5),dot(66,60,2.6),dot(40,164,2.2)];
- $('snow').firstChild.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="240">${all.slice(0,snowy>1?15:9).join('')}</svg>`)}")`;
+ $('snow').firstChild.style.backgroundImage=svgUrl(120,240,all.slice(0,snowy>1?15:9).join(''));
  const m=document.querySelector('main'),W=m.clientWidth;if(!W)return;
  if(!wet)clouds(m,W,rnd,'#7f929e','#a9b8c0','#d5dee2');
  const cap=(el,hi)=>{const w=el.clientWidth+(el.offsetWidth-el.clientWidth);if(!w)return;
@@ -389,9 +440,9 @@ function snow(){
 // Rain clouds, falling rain behind the boxes, and drops hanging where the icicles would be
 function rain(){
  $('rain').hidden=!wet;if(!wet)return;
- let k=5;const rnd=()=>(k=k*16807%2147483647)/2147483647,f=n=>n.toFixed(1);
+ const rnd=dice(5),f=f1;
  const ls=[[70,10,30],[34,48,42],[58,96,26],[20,130,36],[76,150,44],[44,196,28],[12,20,24],[66,214,20]].slice(0,wet>1?8:5);
- $('rain').firstChild.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="240">${ls.map(([x,y,h])=>[0,80].map(o=>`<path d="M${x+o} ${y}l${-h/3} ${h}M${x+o} ${y-240}l${-h/3} ${h}" stroke="#cfe6f0" stroke-width="2" stroke-linecap="round" opacity=".75"/>`).join('')).join('')}</svg>`)}")`;
+ $('rain').firstChild.style.backgroundImage=svgUrl(80,240,ls.map(([x,y,h])=>[0,80].map(o=>`<path d="M${x+o} ${y}l${-h/3} ${h}M${x+o} ${y-240}l${-h/3} ${h}" stroke="#cfe6f0" stroke-width="2" stroke-linecap="round" opacity=".75"/>`).join('')).join(''));
  const m=document.querySelector('main'),W=m.clientWidth;if(!W)return;
  clouds(m,W,rnd,'#5c7484','#8aa2ae','#b9cad1');
  if(icy)return;
@@ -418,29 +469,40 @@ let tl=[];
 // One day of tide as a wave, midnight to midnight: highs labelled over the crests, lows under the troughs
 function wave(td,now){
  const el=$('wave'),W=el.clientWidth;if(!W)return;
- const t0=today*D+(720-mins(today*D+D/2))*6e4,X=t=>(t-t0)/D*W,ft=f=>f.toFixed(1).replace('-','−')+' ft';
+ const X=t=>(t-t0)/D*W,ft=f=>f.toFixed(1).replace('-','−')+' ft';
  el.innerHTML='<text y="50">High</text>';const L=Math.max(16,el.firstChild.getBoundingClientRect().height),pad=L*2+16,H=pad*2+Math.max(64,Math.min(120,W*.17));
  const at=t=>{const i=tl.findIndex(e=>e.t>t),a=tl[i-1],b=tl[i];return a&&b?(a.f+b.f)/2+(a.f-b.f)/2*Math.cos(Math.PI*(t-a.t)/(b.t-a.t)):0};
  const hs=[];for(let i=0;i<=96;i++)hs.push(at(t0+i*9e5));const lo=Math.min(...hs,...td.map(e=>e.f)),hi=Math.max(...hs,...td.map(e=>e.f)),Y=f=>pad+(hi-f)/(hi-lo||1)*(H-2*pad);
  const line=d=>hs.map((f,i)=>`${i?'L':'M'}${(i/96*W).toFixed(1)} ${(Y(f)+d).toFixed(1)}`).join(''),body=d=>line(d)+`L${W} ${H}L0 ${H}Z`;
  el.setAttribute('height',H);el.setAttribute('viewBox',`0 0 ${W} ${H}`);
- el.innerHTML=`<path d="${body(-6)}" fill="#5fa09a"/><path d="${body(0)}" fill="#1f5a5e"/><path d="${line(-6)}" fill="none" stroke="#fffaf0" stroke-width="2.500"/>`
+ el.innerHTML=`<path d="${body(-6)}" fill="#5fa09a"/><path d="${body(0)}" fill="#1f5a5e"/><path d="${line(-6)}" fill="none" stroke="#fffaf0" stroke-width="2.5"/>`
  +td.map(e=>{const y=e.h?Y(e.f)-14-L:Y(e.f)+8+L;return`<text x="${X(e.t).toFixed(1)}" y="${y.toFixed(1)}" fill="${e.h?'#0a1c47':'#fffaf0'}"><tspan>${e.h?'High':'Low'} ${ft(e.f)}</tspan><tspan x="${X(e.t).toFixed(1)}" dy="${(L*.92).toFixed(1)}">${clock(e.t)}</tspan></text>`}).join('')
- +`<circle cx="${X(now).toFixed(1)}" cy="${(Y(at(now))-3).toFixed(1)}" r="7.500" fill="#fffdf8" stroke="#c4502a" stroke-width="3.500"/>`;
+ +`<circle cx="${X(now).toFixed(1)}" cy="${(Y(at(now))-3).toFixed(1)}" r="7.5" fill="#fffdf8" stroke="#c4502a" stroke-width="3.5"/>`;
  // slide labels near midnight in from the edges
  for(const t of el.querySelectorAll('text')){const b=t.getBBox(),d=b.x<10?10-b.x:b.x+b.width>W-10?W-10-b.x-b.width:0;if(d)t.setAttribute('transform',`translate(${d.toFixed(1)} 0)`)}
  el.setAttribute('aria-label','Tides today: '+td.map(e=>`${e.h?'high':'low'} ${ft(e.f)} at ${clock(e.t)}`).join(', '));
 }
 function tides(){
- const now=Date.now(),td=tl.filter(e=>dayOf(e.t)===today),nx=tl.find(e=>e.t>now);
+ unpack();const now=Date.now(),td=tl.filter(e=>e.t>=t0&&e.t<t1),nx=tl.find(e=>e.t>now);
  $('tide').hidden=!td.length;if(!td.length)return;
  wave(td,now);
  if(nx){const m=Math.round((nx.t-now)/6e4);$('tnow').textContent=`${nx.h?'Rising, high':'Falling, low'} in ${m>=60?Math.floor(m/60)+'h ':''}${m%60}m`}
 }
-fetch('tides.json').then(q=>q.json()).then(j=>{let t=j.start,h=j.firstHigh;const from=Date.now()-3*D;j.gap.forEach((g,i)=>{t+=g;tl.push({t:t*6e4,h:i%2?!h:h,f:j.ft[i]})});tl=tl.filter(e=>e.t>from);tides();fit()}).catch(()=>{$('tide').hidden=true});
-render();tick();temp();fit();load();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});setInterval(tick,1000);setInterval(()=>{temp();tides();dial();moon()},60000);
-addEventListener('resize',fit);addEventListener('load',fit);addEventListener('pageshow',fit);document.fonts?.ready.then(fit);document.fonts?.addEventListener?.('loadingdone',fit);
-document.addEventListener('visibilitychange',()=>document.hidden||(tick(),dial(),tides()));
-
+let table=null,tlDay=0;
+function unpack(){
+ if(!table||tlDay===today)return;tlDay=today;tl=[];const a=t0-2*D,b=t1+2*D;let t=table.start*6e4;
+ for(let i=0;i<table.gap.length;i++){t+=table.gap[i]*6e4;if(t>b)break;if(t>a)tl.push({t,h:i%2?!table.firstHigh:table.firstHigh,f:table.ft[i]})}
+}
+fetch('tides.json').then(q=>q.json()).then(j=>{table=j;fit()}).catch(()=>{$('tide').hidden=true});
+// Start, then keep up: the countdown every second, the rest every minute, and nothing while the app is out of sight
+const refresh=()=>{tick();dial();moon();temp()};let queued=0;
+const refit=()=>{if(!queued)queued=requestAnimationFrame(()=>{queued=0;fit()})};
+render();tick();temp();load();
+setInterval(()=>document.hidden||tick(),1000);
+setInterval(()=>{if(document.hidden)return;refresh();if(Date.now()-got>9*6e4)load()},6e4);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;refresh();if(Date.now()-got>3*6e4)load()});
+for(const e of['resize','load','pageshow'])addEventListener(e,refit);
+document.fonts?.ready.then(refit);document.fonts?.addEventListener?.('loadingdone',refit);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
