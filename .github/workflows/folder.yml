@@ -1,0 +1,29 @@
+name: Accept a dropped folder
+on:
+  push:
+    paths: ['*/index.html']
+permissions:
+  contents: write
+  actions: write
+concurrency: update
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move the folder's files to the top, then run the update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for d in */; do
+            if [ -f "$d/index.html" ] && [ -f "$d/update.js" ]; then cp -r "$d/." . && rm -rf "$d"; fi
+          done
+          touch .nojekyll
+          git config user.name "Beach Plum"
+          git config user.email "outandaboutpi@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -qm "Move files into place"
+          git pull -q --rebase
+          git push -q
+          gh workflow run update.yml
