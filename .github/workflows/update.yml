@@ -1,0 +1,35 @@
+name: Update water, forecast and power
+on:
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['*.zip']
+permissions:
+  contents: write
+  pages: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack a zip dropped into the repository
+        if: hashFiles('*.zip') != ''
+        run: |
+          for z in *.zip; do unzip -oq "$z" -x '.github/*'; git rm -q --cached "$z"; rm "$z"; done
+      - run: node update.js
+      - name: Save, and rebuild the website if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Beach Plum"
+          git config user.email "outandaboutpi@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -qm "Update data"
+            git pull -q --rebase
+            git push -q
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
