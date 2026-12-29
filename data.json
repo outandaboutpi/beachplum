@@ -7,26 +7,26 @@
  "days": [
   {
    "d": "2026-12-29",
-   "hi": 46,
-   "lo": 32,
+   "hi": 45,
+   "lo": 31,
    "w": "Partly sunny"
   },
   {
    "d": "2026-12-30",
    "hi": 37,
-   "lo": 28,
-   "w": "Rain and snow"
+   "lo": 27,
+   "w": "Light snow"
   },
   {
    "d": "2026-12-31",
-   "hi": 38,
+   "hi": 39,
    "lo": 28,
-   "w": "Sunny"
+   "w": "Mostly sunny"
   },
   {
    "d": "2027-01-01",
    "hi": 41,
-   "lo": 29,
+   "lo": 30,
    "w": "Mostly sunny"
   },
   {
@@ -38,18 +38,18 @@
   {
    "d": "2027-01-03",
    "hi": 37,
-   "lo": 26,
+   "lo": 25,
    "w": "Mostly sunny"
   },
   {
    "d": "2027-01-04",
-   "hi": 39,
-   "lo": 28,
-   "w": "Mostly sunny"
+   "hi": 36,
+   "lo": 27,
+   "w": "Sunny"
   }
  ],
  "power": {
-  "at": 1798566206000,
+  "at": 1798570416000,
   "towns": [
    {
     "n": "Newbury",
@@ -59,7 +59,7 @@
    },
    {
     "n": "Newburyport",
-    "out": 7535,
+    "out": 7534,
     "of": 10184,
     "etr": "being assessed"
    }
