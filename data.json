@@ -1,59 +1,59 @@
 {
  "water": {
-  "temp": 47.7,
-  "at": 1798524900000,
-  "src": "NDBC 44073"
+  "temp": 48.2,
+  "at": 1798610400000,
+  "src": "NDBC 44098"
  },
  "days": [
   {
    "d": "2026-12-30",
    "hi": 37,
    "lo": 27,
-   "w": "Snow showers"
+   "w": "Light snow"
   },
   {
    "d": "2026-12-31",
    "hi": 39,
-   "lo": 28,
+   "lo": 26,
    "w": "Mostly sunny"
   },
   {
    "d": "2027-01-01",
-   "hi": 41,
-   "lo": 30,
+   "hi": 40,
+   "lo": 31,
    "w": "Mostly sunny"
   },
   {
    "d": "2027-01-02",
-   "hi": 38,
-   "lo": 26,
-   "w": "Rain and snow"
+   "hi": 40,
+   "lo": 27,
+   "w": "Light snow"
   },
   {
    "d": "2027-01-03",
-   "hi": 37,
-   "lo": 25,
+   "hi": 36,
+   "lo": 24,
    "w": "Mostly sunny"
   },
   {
    "d": "2027-01-04",
    "hi": 36,
-   "lo": 27,
+   "lo": 26,
    "w": "Sunny"
   }
  ],
  "power": {
-  "at": 1798609993000,
+  "at": 1798614201000,
   "towns": [
    {
     "n": "Newbury",
-    "out": 3014,
+    "out": 3013,
     "of": 3454,
     "etr": "Thu 10:00 PM"
    },
    {
     "n": "Newburyport",
-    "out": 2827,
+    "out": 2824,
     "of": 10184,
     "etr": "Thu 10:00 PM"
    }
