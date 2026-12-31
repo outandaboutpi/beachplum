@@ -1,7 +1,7 @@
 {
  "water": {
   "temp": 48,
-  "at": 1798711200000,
+  "at": 1798714800000,
   "src": "NDBC 44098"
  },
  "days": [
@@ -43,19 +43,19 @@
   }
  ],
  "power": {
-  "at": 1798714103000,
+  "at": 1798717389000,
   "towns": [
    {
     "n": "Newbury",
-    "out": 292,
+    "out": 353,
     "of": 3454,
-    "etr": "Fri 6:00 PM"
+    "etr": "Fri 7:15 PM"
    },
    {
     "n": "Newburyport",
-    "out": 182,
+    "out": 453,
     "of": 10184,
-    "etr": "Fri 6:00 PM"
+    "etr": "Fri 7:15 PM"
    }
   ]
  }
